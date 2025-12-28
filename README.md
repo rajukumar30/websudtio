@@ -1,36 +1,202 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Aureon Web Studio - Premium Agency Website
+
+A modern, high-converting agency website built with Next.js, featuring premium design aesthetics with a charcoal and gold color palette.
+
+## Features
+
+- ✨ **Premium Design**: Unique charcoal and gold color palette with smooth animations
+- 📱 **Fully Responsive**: Mobile-first design that works on all devices
+- ⚡ **Fast Performance**: Built with Next.js for optimal performance
+- 🎨 **Modern UI/UX**: Smooth animations with Framer Motion
+- 📧 **Contact Forms**: Integrated contact form and booking system with email delivery
+- 💬 **WhatsApp Integration**: Floating WhatsApp button and pre-filled messages
+- 🎯 **SEO Optimized**: Proper meta tags and semantic HTML
+- 🚀 **Production Ready**: Clean, scalable code architecture
+
+## Tech Stack
+
+- **Framework**: Next.js 15 (App Router)
+- **Styling**: Tailwind CSS
+- **Animations**: Framer Motion
+- **Icons**: Lucide React
+- **Email**: Nodemailer
+- **TypeScript**: Full type safety
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+ installed
+- npm or yarn package manager
+- Email account for form submissions (Gmail recommended)
+
+### Installation
+
+1. **Clone the repository** (if needed)
+
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
+
+3. **Set up environment variables**:
+   
+   Create a `.env.local` file in the root directory:
+   ```bash
+   # Email Configuration
+   EMAIL_USER=your-email@gmail.com
+   EMAIL_PASSWORD=your-gmail-app-password
+   EMAIL_FROM=Aureon Web Studio <noreply@aureonweb.studio>
+   EMAIL_TO=hello@aureonweb.studio
+   ```
+
+   **Important**: For Gmail, you need to:
+   - Enable 2-factor authentication
+   - Generate an App Password (not your regular password)
+   - Go to: https://myaccount.google.com/apppasswords
+   - Use the generated 16-character password as `EMAIL_PASSWORD`
+
+4. **Update site configuration**:
+   
+   Edit `lib/constants.ts` to update:
+   - WhatsApp number
+   - Email address
+   - Social media links
+   - Agency name (if different from "Aureon Web Studio")
+
+### Development
+
+Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the website.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Build for Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Configuration
 
-To learn more about Next.js, take a look at the following resources:
+### Update Contact Information
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Edit `lib/constants.ts`:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```typescript
+export const SITE_CONFIG = {
+  name: "Your Agency Name",
+  whatsapp: "+919876543210", // Your WhatsApp number
+  email: "your@email.com",
+  phone: "+91 98765 43210",
+  // ... other settings
+};
+```
 
-## Deploy on Vercel
+### Email Setup
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The website uses Nodemailer for email delivery. Configure your email settings in the API routes:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `app/api/contact/route.ts` - Contact form submissions
+- `app/api/booking/route.ts` - Call booking confirmations
+
+Both routes send emails to your configured address and confirmation emails to clients.
+
+### WhatsApp Integration
+
+Update the WhatsApp number in `lib/constants.ts`:
+
+```typescript
+whatsapp: "+919876543210", // Format: country code + number
+```
+
+## Project Structure
+
+```
+├── app/
+│   ├── api/           # API routes for form handling
+│   ├── contact/       # Contact page
+│   ├── projects/      # Projects portfolio page
+│   ├── layout.tsx     # Root layout with SEO
+│   └── page.tsx       # Home page
+├── components/
+│   ├── home/          # Home page sections
+│   ├── contact/       # Contact form components
+│   ├── layout/        # Header, Footer
+│   └── ui/            # Reusable UI components
+├── lib/
+│   ├── animations.ts  # Framer Motion variants
+│   ├── constants.ts   # Site configuration
+│   └── utils.ts       # Utility functions
+└── data/
+    └── projects.ts    # Projects data
+```
+
+## Customization
+
+### Colors
+
+Edit `tailwind.config.ts` to change the color palette:
+
+```typescript
+colors: {
+  charcoal: { ... },  // Background colors
+  gold: { ... },      // Accent colors
+}
+```
+
+### Services & Pricing
+
+Update services and pricing in `lib/constants.ts`:
+
+```typescript
+services: [...],
+starterPackage: { ... },
+```
+
+### Projects
+
+Update portfolio projects in `data/projects.ts`:
+
+```typescript
+export const projects: Project[] = [
+  {
+    id: "1",
+    title: "Your Project",
+    // ... project details
+  },
+];
+```
+
+## Deployment
+
+### Vercel (Recommended)
+
+1. Push your code to GitHub
+2. Import project in Vercel
+3. Add environment variables in Vercel dashboard
+4. Deploy!
+
+### Other Platforms
+
+The app can be deployed on any platform that supports Next.js:
+- Netlify
+- AWS Amplify
+- Railway
+- DigitalOcean App Platform
+
+## Support
+
+For issues or questions, please open an issue in the repository or contact the development team.
+
+## License
+
+This project is proprietary and confidential.
+
+---
+
+Built with ❤️ using Next.js and Tailwind CSS
